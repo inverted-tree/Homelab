@@ -55,7 +55,6 @@
       "sops"
       "starship"
       "syncthing"
-      "tailscale"
       "tmux"
       "tree"
       "typst"
@@ -83,6 +82,7 @@
       "raycast"
       "rex-app"
       "signal"
+      "solidcraft"
       "spotify"
       "steam"
       "tailscale-app"
@@ -181,10 +181,6 @@
           # System apps
           "/System/Applications/Apps.app"
           "/System/Applications/System Settings.app"
-
-          # Separator
-          { spacer.small = true; }
-
           # Third-party apps
           "/Applications/Zen.app"
           "/System/Applications/Mail.app"
@@ -237,8 +233,6 @@
         NSAutomaticSpellingCorrectionEnabled = false;
         NSAutomaticDashSubstitutionEnabled = false;
         NSAutomaticInlinePredictionEnabled = false;
-        # Default to local storage for newly saved documents
-        NSDocumentSaveNewDocumentsToCloud = false;
       };
 
       desktopservices = {
