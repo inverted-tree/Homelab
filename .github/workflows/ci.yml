@@ -1,0 +1,32 @@
+name: Validate flake
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate flake
+    runs-on: ubuntu-slim
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v32
+        with:
+          install_options: --no-daemon
+          enable_kvm: false
+
+      - name: Validate flake
+        run: >-
+          nix flake check
+          --all-systems
+          --no-build
+          --no-update-lock-file
