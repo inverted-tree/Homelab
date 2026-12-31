@@ -30,3 +30,10 @@ jobs:
           --all-systems
           --no-build
           --no-update-lock-file
+
+      - name: Check nix formatting
+        shell: bash
+        run: >-
+          git ls-files -z  -- '*.nix' |
+          nix shell --inputs-from . --no-update-lock-file nixpkgs#nixfmt
+          -c xargs -0 -r nixfmt --check --
